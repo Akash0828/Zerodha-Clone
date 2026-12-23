@@ -21,7 +21,7 @@ export default function Footer() {
                         <img src="media/images/googlePlayBadge.svg" alt="Google Play Store" className="mt-4" style={{width: "38%"}}/>
                         <img src="media/images/appstoreBadge.svg" alt="Google Play Store" className="mt-4 ms-4" style={{width: "38%"}}/>
 					</div>
-					<div className="col">
+					<div className="col ms-5 ps-5">
                         <p>Comapany</p>
                         <ul style={{listStyleType: "none", padding: "0"}}>
                             <li className="mb-3">
@@ -50,7 +50,7 @@ export default function Footer() {
                             </li>
                         </ul>
 					</div>
-					<div className="col">
+					<div className="col ms-5">
 						<p>Support</p>
                         <ul style={{listStyleType: "none", padding: "0"}}>
                             <li className="mb-3">
@@ -70,7 +70,7 @@ export default function Footer() {
                             </li>
                         </ul>
 					</div>
-					<div className="col">
+					<div className="col ms-5">
                         <p>Account</p>
                         <ul style={{listStyleType: "none", padding: "0"}}>
                             <li className="mb-3">
