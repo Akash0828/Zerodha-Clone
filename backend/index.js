@@ -8,6 +8,7 @@ const cors = require("cors");
 
 const { HoldingsModel } = require("./model/HoldingsModel");
 const { PositionsModel } = require("./model/PositionsModel");
+const { OrdersModel } = require("./model/OrdersModel");
 
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
@@ -152,7 +153,6 @@ app.use(bodyParser.json());
 //   res.send("Done!");
 // });
 
-
 // app.get("/addPostions", (req, res) => {
 //   let tempPosition = [
 //     {
@@ -195,16 +195,29 @@ app.use(bodyParser.json());
 //   res.send("Done!");
 // });
 
-app.get("/allHoldings", async(req, res) => {
+app.get("/allHoldings", async (req, res) => {
   let allHoldings = await HoldingsModel.find({});
   console.log("Data fetched");
   res.json(allHoldings);
 });
 
-app.get("/allPositions", async(req, res) => {
+app.get("/allPositions", async (req, res) => {
   let allPositions = await PositionsModel.find({});
   console.log("Data fetched");
   res.json(allPositions);
+});
+
+app.post("/newOrder", async(req, res) => {
+  let newOrder = new OrdersModel({
+    name: req.body.name,
+    qty: req.body.count,
+    price: req.body.price,
+    mode: req.body.mode,
+  });
+
+  await newOrder.save();
+
+  res.send("Order saved!");
 });
 
 app.listen(PORT, () => {

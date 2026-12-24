@@ -1,3 +1,4 @@
+import GeneralContext from "./GeneralContext";
 import { Tooltip, Grow } from "@mui/material";
 import { useState } from "react";
 import { watchlist } from "../data/data";
@@ -7,6 +8,7 @@ import {
   KeyboardArrowUp,
   MoreHoriz,
 } from "@mui/icons-material";
+import { useContext } from "react";
 
 const WatchList = () => {
   return (
@@ -65,7 +67,15 @@ const WatchListItem = ({ stock }) => {
   );
 };
 
+//uid is the name of stock
+
 const WatchListActions = ({ uid }) => {
+  const {openBuyWindow}  = useContext(GeneralContext);
+
+  const handleBuyClick = () => {
+    openBuyWindow(uid);
+  };
+
   return (
     <span className="actions">
       <span>
@@ -74,6 +84,7 @@ const WatchListActions = ({ uid }) => {
           placement="top"
           arrow
           slots={{ transition: Grow }}
+          onClick={handleBuyClick}
         >
           <button
             className="buy"
